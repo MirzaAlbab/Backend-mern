@@ -1,3 +1,4 @@
+import authenticate from "../auth.js";
 import express from "express";
 import {
   addUser,
@@ -9,9 +10,9 @@ import {
 
 const router = express.Router();
 
-router.get("/users", getUsers);
-router.get("/users/:id", getUserById);
-router.post("/users", addUser);
-router.patch("/users/:id", updateUser);
-router.delete("/users/:id", deleteUser);
+router.get("/users", authenticate, getUsers);
+router.get("/users/:id", authenticate, getUserById);
+router.post("/users", authenticate, addUser);
+router.patch("/users/:id", authenticate, updateUser);
+router.delete("/users/:id", authenticate, deleteUser);
 export default router;

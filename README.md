@@ -58,3 +58,11 @@ Companion frontend: [Front-mern](https://github.com/MirzaAlbab/Front-mern).
 ## License
 
 Original project code is available under the [MIT License](LICENSE). Third-party libraries, templates, datasets, and assets retain their own terms and attribution.
+
+## API access control
+
+Set `API_TOKEN` to a strong, private random value in the server environment. All API routes (including reads) require `Authorization: Bearer <token>`; missing configuration denies every request. Do not place this token in public browser code: use a trusted same-origin backend/proxy to attach it. Rotate any previously exposed token.
+
+Set `CORS_ORIGIN` to the exact trusted frontend origin (for example `https://app.example.com`); comma-separated origins are supported. When unset, cross-origin browser access is disabled. Same-origin clients do not require CORS. CORS is not an authentication mechanism.
+
+Run `npm test` to check access-control regressions. Dependency lockfile was updated within existing semver ranges; `npm audit --omit=dev` reports zero production advisories at update time.
